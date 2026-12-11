@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les 4: Plaatjes netjes - Je Juf zonder AI</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../lessen.html" class="active">Lessen</a></li>
+            <li><a href="../over-mij.html">Over mij</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h1>Les 4: Plaatjes netjes in je code</h1>
+        <p><span class="bloom analyseren">Analyseren</span><span class="bloom evalueren">Evalueren</span></p>
+
+        <div class="doel">
+            <p><strong>Na deze les kun je:</strong></p>
+            <ul>
+                <li>een plaatje toevoegen met het juiste (relatieve) pad;</li>
+                <li>een goede alt-tekst schrijven en uitleggen waarom die nodig is;</li>
+                <li>beoordelen of een plaatje netjes in de code staat.</li>
+            </ul>
+        </div>
+
+        <h2>Een plaatje toevoegen</h2>
+        <p>Zet je plaatje in de map <code>images</code> en gebruik de <code>img</code>-tag:</p>
+<pre><code>&lt;img src="images/voorbeeld.svg" alt="Een gekleurde robot met een laptop"&gt;</code></pre>
+
+        <figure>
+            <img src="../images/voorbeeld.svg" alt="Een groene laptop met een lachend gezicht op het scherm" width="320">
+            <figcaption>Dit plaatje staat in <code>images/voorbeeld.svg</code> en wordt hier geladen via <code>../images/voorbeeld.svg</code>.</figcaption>
+        </figure>
+
+        <h2>Drie dingen om te onthouden</h2>
+        <table>
+            <tr><th>Onderdeel</th><th>Waarom?</th></tr>
+            <tr><td><code>src</code> met een juist pad</td><td>Zonder goed pad zie je een kapot plaatje.</td></tr>
+            <tr><td><code>alt</code>-tekst</td><td>Voor mensen die een schermlezer gebruiken, en als het plaatje niet laadt. Beschrijf wat er te zien is.</td></tr>
+            <tr><td><code>width</code> of CSS <code>max-width</code></td><td>Houdt je pagina netjes, ook op een telefoon. Een foto van 4000 pixels breed is veel te groot.</td></tr>
+        </table>
+
+        <div class="tip">
+            <p><strong>Bestandsgrootte telt:</strong> kies liever een kleine .jpg voor foto's en .png of .svg voor tekeningen en logo's. Een paar honderd kilobyte is meestal ruim genoeg.</p>
+        </div>
+
+        <h2>Opdracht 4</h2>
+        <div class="opdracht">
+            <ol>
+                <li>Kies een eigen plaatje (je eigen foto, of een vrij te gebruiken plaatje). Controleer dat je het mag gebruiken.</li>
+                <li>Zet het in <code>images/</code> en voeg het toe aan <code>index.html</code> met een goede alt-tekst.</li>
+                <li>Voeg in <code>styles.css</code> een regel toe zodat plaatjes nooit breder zijn dan hun omgeving:
+<pre><code>img {
+    max-width: 100%;
+    height: auto;
+}</code></pre>
+                </li>
+            </ol>
+        </div>
+
+        <h2>Evalueer: goed of fout?</h2>
+        <p>Beoordeel de drie voorbeelden. Welke is netjes en waarom (niet)?</p>
+<pre><code>A: &lt;img src="C:\Users\Sanne\Downloads\foto.jpg"&gt;
+B: &lt;img src="images/Mijn Foto.JPG" alt="foto"&gt;
+C: &lt;img src="images/kat-op-bank.jpg" alt="Een grijze kat slaapt op een bank"&gt;</code></pre>
+        <details>
+            <summary>Bekijk de beoordeling</summary>
+            <p><strong>A</strong> is fout: het pad verwijst naar jouw eigen computer, dus bij iedereen anders zie je niets. Ook ontbreekt de alt-tekst.</p>
+            <p><strong>B</strong> werkt misschien, maar is niet netjes: spaties en hoofdletters in de bestandsnaam, en "foto" zegt niets.</p>
+            <p><strong>C</strong> is goed: relatief pad, nette bestandsnaam en een beschrijvende alt-tekst.</p>
+        </details>
+
+        <div class="les-nav">
+            <a href="les3-css.html">&larr; Les 3</a>
+            <a href="eindopdracht.html">Eindopdracht &rarr;</a>
+        </div>
+    </main>
+    <footer>&copy; Je Juf zonder AI</footer>
+</body>
+</html>

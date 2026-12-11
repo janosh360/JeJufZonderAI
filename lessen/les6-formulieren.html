@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les 6: Formulieren - Je Juf zonder AI</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../lessen.html" class="active">Lessen</a></li>
+            <li><a href="../over-mij.html">Over mij</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h1>Les 6: Formulieren</h1>
+        <p><span class="bloom begrijpen">Begrijpen</span><span class="bloom toepassen">Toepassen</span><span class="bloom analyseren">Analyseren</span></p>
+
+        <div class="doel">
+            <p><strong>Na deze les kun je:</strong></p>
+            <ul>
+                <li>uitleggen wat een formulier doet en welke onderdelen erbij horen;</li>
+                <li>een werkend contactformulier bouwen met labels en controles;</li>
+                <li>uitleggen waarom een formulier op een statische site niet vanzelf berichten verstuurt.</li>
+            </ul>
+        </div>
+
+        <h2>Activeer je voorkennis</h2>
+        <p>Denk aan het laatste formulier dat je online invulde. Welke soorten velden zaten erin (tekst, keuzelijst, vinkje)? Wat gebeurde er als je iets vergat in te vullen?</p>
+
+        <h2>De bouwstenen</h2>
+        <table>
+            <tr><th>Tag</th><th>Functie</th></tr>
+            <tr><td><code>&lt;form&gt;</code></td><td>De omhulling om alle velden.</td></tr>
+            <tr><td><code>&lt;label&gt;</code></td><td>De tekst bij een veld. Klik je erop, dan springt de cursor naar het veld. Ook belangrijk voor toegankelijkheid.</td></tr>
+            <tr><td><code>&lt;input&gt;</code></td><td>Een veld. Het <code>type</code> bepaalt welk soort: <code>text</code>, <code>email</code>, <code>checkbox</code>, ...</td></tr>
+            <tr><td><code>&lt;textarea&gt;</code></td><td>Een groot tekstvak voor een bericht.</td></tr>
+            <tr><td><code>&lt;select&gt;</code></td><td>Een keuzelijst.</td></tr>
+            <tr><td><code>&lt;button&gt;</code></td><td>De verzendknop.</td></tr>
+        </table>
+
+        <h2>Een voorbeeld</h2>
+<pre><code>&lt;form action="#" method="post"&gt;
+    &lt;div&gt;
+        &lt;label for="naam"&gt;Naam&lt;/label&gt;
+        &lt;input type="text" id="naam" name="naam" required&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+        &lt;label for="email"&gt;E-mailadres&lt;/label&gt;
+        &lt;input type="email" id="email" name="email" required&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+        &lt;label for="bericht"&gt;Bericht&lt;/label&gt;
+        &lt;textarea id="bericht" name="bericht" rows="4"&gt;&lt;/textarea&gt;
+    &lt;/div&gt;
+    &lt;button type="submit"&gt;Versturen&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+        <p>Probeer het hier zelf uit. Laat een veld leeg of vul een e-mailadres zonder @ in.</p>
+        <form action="#" method="post">
+            <div>
+                <label for="naam">Naam</label>
+                <input type="text" id="naam" name="naam" required>
+            </div>
+            <div>
+                <label for="email">E-mailadres</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div>
+                <label for="bericht">Bericht</label>
+                <textarea id="bericht" name="bericht" rows="4"></textarea>
+            </div>
+            <button type="submit">Versturen</button>
+        </form>
+
+        <div class="tip">
+            <p><strong>Let op de koppeling:</strong> het <code>for</code> van het label moet precies gelijk zijn aan het <code>id</code> van het veld. Het <code>name</code> is de naam waaronder de waarde wordt verstuurd.</p>
+        </div>
+
+        <h2>Controle door de browser</h2>
+        <p>Je browser kan zelf al veel controleren, zonder dat je code hoeft te schrijven:</p>
+        <ul>
+            <li><code>required</code>: het veld mag niet leeg blijven.</li>
+            <li><code>type="email"</code>: er moet een e-mailadres in staan.</li>
+            <li><code>minlength</code> en <code>maxlength</code>: minimale en maximale lengte.</li>
+        </ul>
+
+        <h2>Wat gebeurt er na het versturen?</h2>
+        <p>HTML en CSS kunnen een formulier tonen, maar niet verwerken. Dat doet een server. Op een statische site, zoals die je straks op GitHub Pages zet, heb je daarvoor een externe dienst nodig die de berichten ontvangt, bijvoorbeeld een formulierdienst als Formspree. Je zet dan het adres van die dienst in <code>action</code>.</p>
+
+        <div class="tip">
+            <p><strong>Privacy:</strong> vraag alleen wat je echt nodig hebt. Gegevens die je verzamelt, moet je ook veilig kunnen bewaren. Voor een schoolproject is naam, e-mail en bericht meer dan genoeg.</p>
+        </div>
+
+        <h2>Opdracht 6</h2>
+        <div class="opdracht">
+            <ol>
+                <li>Bouw een contactformulier in je eigen website met naam, e-mailadres, een keuzelijst "Waar gaat je bericht over?" en een bericht.</li>
+                <li>Zorg dat naam en e-mail verplicht zijn.</li>
+                <li>Maak het formulier mooi in je stylesheet en controleer het op een smal scherm (les 5).</li>
+            </ol>
+        </div>
+        <details>
+            <summary>Hint: de keuzelijst</summary>
+<pre><code>&lt;label for="onderwerp"&gt;Waar gaat je bericht over?&lt;/label&gt;
+&lt;select id="onderwerp" name="onderwerp"&gt;
+    &lt;option value="vraag"&gt;Een vraag&lt;/option&gt;
+    &lt;option value="tip"&gt;Een tip&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+        </details>
+
+        <h2>Analyseer</h2>
+        <p>Een klasgenoot klaagt: "Als ik op het label Naam klik, gebeurt er niets." In de code staat <code>&lt;label for="naam"&gt;</code> en <code>&lt;input type="text" id="voornaam"&gt;</code>. Wat is het probleem?</p>
+        <details>
+            <summary>Bekijk het antwoord</summary>
+            <p>De waarden van <code>for</code> en <code>id</code> komen niet overeen (<code>naam</code> tegenover <code>voornaam</code>). Maak ze gelijk.</p>
+        </details>
+
+        <div class="les-nav">
+            <a href="les5-responsive.html">&larr; Les 5</a>
+            <a href="les7-github-pages.html">Les 7 &rarr;</a>
+        </div>
+    </main>
+    <footer>&copy; Je Juf zonder AI</footer>
+</body>
+</html>

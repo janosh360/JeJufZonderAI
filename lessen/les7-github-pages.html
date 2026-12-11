@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les 7: Publiceren met GitHub Pages - Je Juf zonder AI</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../lessen.html" class="active">Lessen</a></li>
+            <li><a href="../over-mij.html">Over mij</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h1>Les 7: Publiceren met GitHub Pages</h1>
+        <p><span class="bloom begrijpen">Begrijpen</span><span class="bloom toepassen">Toepassen</span><span class="bloom evalueren">Evalueren</span></p>
+
+        <div class="doel">
+            <p><strong>Na deze les kun je:</strong></p>
+            <ul>
+                <li>uitleggen wat hosting is en waarom je site nu alleen op jouw computer staat;</li>
+                <li>je site publiceren met GitHub Pages;</li>
+                <li>beoordelen wat je wel en niet online wilt zetten.</li>
+            </ul>
+        </div>
+
+        <h2>Activeer je voorkennis</h2>
+        <p>Als je op je eigen computer een bestand opent, kunnen andere mensen dat dan zien? Wat zou er nodig zijn om je site voor iedereen bereikbaar te maken?</p>
+
+        <h2>Wat is hosting?</h2>
+        <p>Tot nu toe opende je je site vanaf je eigen computer. Voor andere mensen moet je site op een computer staan die altijd aan staat en met internet verbonden is: een <strong>server</strong>. Een dienst die jouw bestanden daarop zet, heet <strong>hosting</strong>. GitHub Pages is zo'n dienst. Voor een gewone site met HTML, CSS en plaatjes is het gratis.</p>
+
+        <h2>Eerst beoordelen: wat zet ik online?</h2>
+        <p>Een site op internet kan door iedereen gevonden worden. Controleer voor je publiceert:</p>
+        <ul>
+            <li>Staan er geen privégegevens in zoals adres, telefoonnummer of school?</li>
+            <li>Heb je toestemming om de foto's en plaatjes te gebruiken?</li>
+            <li>Staan er geen foto's van anderen op zonder dat zij het weten?</li>
+        </ul>
+        <div class="tip">
+            <p><strong>Kies een neutrale gebruikersnaam.</strong> Je gebruikersnaam komt in het webadres van je site te staan. Gebruik dus liever geen volledige naam.</p>
+        </div>
+
+        <h2>Stappen</h2>
+
+        <h3 class="stap">Stap 1: maak een account</h3>
+        <p>Ga naar github.com en maak een gratis account aan. Let op: je moet minimaal 13 jaar zijn. Bij jongeren is het verstandig dat een ouder of docent op de hoogte is.</p>
+
+        <h3 class="stap">Stap 2: maak een repository</h3>
+        <p>Een repository (repo) is een map voor je project op GitHub. Klik op <strong>New repository</strong>, geef hem een naam zonder spaties (bijvoorbeeld <code>mijn-website</code>) en kies <strong>Public</strong>.</p>
+
+        <h3 class="stap">Stap 3: upload je bestanden</h3>
+        <p>De makkelijkste manier voor een eerste keer: klik in je lege repo op <strong>uploading an existing file</strong> en sleep je bestanden en mappen erheen. Je startpagina moet <code>index.html</code> heten en moet in de hoofdmap staan, niet in een submap. Klik daarna op <strong>Commit changes</strong>.</p>
+
+        <h3 class="stap">Stap 4: zet Pages aan</h3>
+        <ol>
+            <li>Ga in je repo naar <strong>Settings</strong> en dan naar <strong>Pages</strong>.</li>
+            <li>Kies bij Source: <strong>Deploy from a branch</strong>.</li>
+            <li>Kies de branch <code>main</code> en de map <code>/ (root)</code> en klik op <strong>Save</strong>.</li>
+        </ol>
+
+        <h3 class="stap">Stap 5: wacht en bekijk</h3>
+        <p>Na een minuut of twee staat je site live op:</p>
+<pre><code>https://jouw-gebruikersnaam.github.io/mijn-website/</code></pre>
+
+        <div class="tip">
+            <p><strong>Sleep geen hele map, maar de inhoud.</strong> Selecteer de bestanden en mappen <em>in</em> je <code>mijn-website</code>-map en sleep die. Anders komt alles één niveau dieper te staan en mist GitHub je <code>index.html</code>.</p>
+        </div>
+
+        <h2>Waarom dit goed gaat met relatieve paden</h2>
+        <p>Je site draait nu in een submap van de server (<code>/mijn-website/</code>). Omdat je in les 1 tot 4 relatieve paden gebruikte, zoals <code>css/styles.css</code> en <code>images/foto.jpg</code>, werkt alles gewoon. Met een pad als <code>C:\Users\...</code> of <code>/css/styles.css</code> was het misgegaan.</p>
+
+        <h2>Wijzigen na publicatie</h2>
+        <p>Open het bestand in je repo, klik op het potloodje, pas aan en klik op <strong>Commit changes</strong>. Na een minuut is de wijziging live.</p>
+        <details>
+            <summary>Voor wie meer wil: Git in je editor</summary>
+            <p>Windsurf en andere editors hebben Git ingebouwd. Je kunt je map koppelen aan je repo en wijzigingen versturen met <em>commit</em> en <em>push</em>. Zoek op wat die twee woorden betekenen en probeer het uit op een kopie van je project.</p>
+        </details>
+
+        <h2>Opdracht 7</h2>
+        <div class="opdracht">
+            <ol>
+                <li>Loop de controlevragen hierboven langs voor jouw site en haal weg wat niet online hoort.</li>
+                <li>Publiceer je site met GitHub Pages.</li>
+                <li>Open de link op je telefoon en op een ander apparaat.</li>
+                <li>Stuur de link naar iemand en vraag om feedback.</li>
+            </ol>
+        </div>
+
+        <h2>Analyseer: waarom zie ik een 404?</h2>
+        <p>Een leerling opent zijn link en ziet "404 - There isn't a GitHub Pages site here". Noem drie mogelijke oorzaken.</p>
+        <details>
+            <summary>Bekijk de mogelijke oorzaken</summary>
+            <ul>
+                <li>Pages is nog niet aangezet of de site wordt nog gebouwd (wacht even).</li>
+                <li>Er staat geen <code>index.html</code> in de hoofdmap van de repo.</li>
+                <li>Typefout in de link, of het bestand heet <code>Index.html</code> met een hoofdletter.</li>
+            </ul>
+        </details>
+
+        <div class="les-nav">
+            <a href="les6-formulieren.html">&larr; Les 6</a>
+            <a href="les8-eindproject.html">Les 8 &rarr;</a>
+        </div>
+    </main>
+    <footer>&copy; Je Juf zonder AI</footer>
+</body>
+</html>

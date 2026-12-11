@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les 2: Je eerste HTML - Je Juf zonder AI</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../lessen.html" class="active">Lessen</a></li>
+            <li><a href="../over-mij.html">Over mij</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h1>Les 2: Je eerste HTML</h1>
+        <p><span class="bloom begrijpen">Begrijpen</span><span class="bloom toepassen">Toepassen</span></p>
+
+        <div class="doel">
+            <p><strong>Na deze les kun je:</strong></p>
+            <ul>
+                <li>uitleggen waar <code>head</code> en <code>body</code> voor dienen;</li>
+                <li>zelf een pagina maken met een kop, tekst en een link naar een andere pagina.</li>
+            </ul>
+        </div>
+
+        <h2>Het skelet van elke pagina</h2>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="nl"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Mijn eerste site&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hallo wereld&lt;/h1&gt;
+    &lt;p&gt;Dit is mijn eerste pagina.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <table>
+            <tr><th>Onderdeel</th><th>Functie</th></tr>
+            <tr><td><code>&lt;head&gt;</code></td><td>Informatie over de pagina (titel, tekenset, stylesheet). Je ziet het niet op de pagina zelf.</td></tr>
+            <tr><td><code>&lt;body&gt;</code></td><td>Alles wat de bezoeker wel ziet.</td></tr>
+            <tr><td><code>&lt;h1&gt;</code> t/m <code>&lt;h6&gt;</code></td><td>Koppen, van belangrijk naar minder belangrijk.</td></tr>
+            <tr><td><code>&lt;p&gt;</code></td><td>Een alinea tekst.</td></tr>
+            <tr><td><code>&lt;a href="..."&gt;</code></td><td>Een link naar een andere pagina.</td></tr>
+        </table>
+
+        <div class="tip">
+            <p><strong>Voorspel eerst:</strong> wat zie je als je <code>&lt;h1&gt;</code> verandert in <code>&lt;h3&gt;</code>? Probeer het uit en kijk of je gelijk had.</p>
+        </div>
+
+        <h2>Opdracht 2</h2>
+        <div class="opdracht">
+            <ol>
+                <li>Maak in je map <code>mijn-website</code> het bestand <code>index.html</code> met het skelet hierboven.</li>
+                <li>Pas de titel en de tekst aan zodat het over jou gaat.</li>
+                <li>Maak een tweede bestand <code>over-mij.html</code>.</li>
+                <li>Zet in <code>index.html</code> een link naar <code>over-mij.html</code>, en andersom een link terug.</li>
+                <li>Open <code>index.html</code> in je browser en klik door je site.</li>
+            </ol>
+        </div>
+        <details>
+            <summary>Hint bij het maken van een link</summary>
+            <p>Een link bestaat uit een openingstag met <code>href</code>, de zichtbare tekst en een sluittag:</p>
+<pre><code>&lt;a href="over-mij.html"&gt;Over mij&lt;/a&gt;</code></pre>
+        </details>
+
+        <h2>Check jezelf</h2>
+        <p>Je klikt op de link maar krijgt een foutmelding. Noem twee dingen die je kunt controleren.</p>
+        <details>
+            <summary>Bekijk een voorbeeldantwoord</summary>
+            <p>Staat de bestandsnaam in <code>href</code> precies goed (let op typfouten, hoofdletters en de extensie)? Staan beide bestanden in dezelfde map?</p>
+        </details>
+
+        <div class="les-nav">
+            <a href="les1-mappen.html">&larr; Les 1</a>
+            <a href="les3-css.html">Les 3 &rarr;</a>
+        </div>
+    </main>
+    <footer>&copy; Je Juf zonder AI</footer>
+</body>
+</html>

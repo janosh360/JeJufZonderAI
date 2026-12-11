@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les 3: Apart CSS-bestand - Je Juf zonder AI</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../lessen.html" class="active">Lessen</a></li>
+            <li><a href="../over-mij.html">Over mij</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h1>Les 3: Een apart CSS-bestand</h1>
+        <p><span class="bloom toepassen">Toepassen</span><span class="bloom analyseren">Analyseren</span></p>
+
+        <div class="doel">
+            <p><strong>Na deze les kun je:</strong></p>
+            <ul>
+                <li>een stylesheet aanmaken en koppelen aan meerdere pagina's;</li>
+                <li>een CSS-regel opsplitsen in selector, eigenschap en waarde;</li>
+                <li>uitleggen waarom opmaak en inhoud gescheiden worden.</li>
+            </ul>
+        </div>
+
+        <h2>Waarom apart?</h2>
+        <p>Stel, je site heeft 20 pagina's en je wilt de achtergrondkleur veranderen. Staat de opmaak in elke pagina, dan pas je 20 bestanden aan. Staat de opmaak in één <code>styles.css</code>, dan pas je één regel aan.</p>
+
+        <h2>Stap 1: maak het bestand</h2>
+        <p>Maak <code>css/styles.css</code> aan met deze inhoud:</p>
+<pre><code>body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+h1 {
+    color: darkgreen;
+}</code></pre>
+
+        <h2>Stap 2: koppel het in de head</h2>
+<pre><code>&lt;link rel="stylesheet" href="css/styles.css"&gt;</code></pre>
+
+        <div class="tip">
+            <p><strong>Let op het pad:</strong> staat je pagina in een submap (zoals de lessen op deze site), dan moet je eerst een map omhoog: <code>href="../css/styles.css"</code>. De <code>../</code> betekent "ga een map omhoog".</p>
+        </div>
+
+        <h2>Een CSS-regel ontleed</h2>
+<pre><code>h1 {                  &larr; selector: welk element?
+    color: darkgreen; &larr; eigenschap: waarde
+}</code></pre>
+
+        <h2>Opdracht 3</h2>
+        <div class="opdracht">
+            <ol>
+                <li>Koppel <code>css/styles.css</code> aan zowel <code>index.html</code> als <code>over-mij.html</code>.</li>
+                <li>Verander de kleur van alle koppen en de achtergrondkleur.</li>
+                <li>Controleer dat de wijziging op beide pagina's zichtbaar is.</li>
+            </ol>
+        </div>
+
+        <h2>Analyseer: waarom werkt het niet?</h2>
+        <p>Een leerling heeft dit in <code>index.html</code> staan, maar de pagina blijft kaal:</p>
+<pre><code>&lt;link rel="stylesheet" href="styles.css"&gt;</code></pre>
+        <p>Wat is hier de oorzaak? Zoek eerst zelf, kijk dan pas bij het antwoord.</p>
+        <details>
+            <summary>Bekijk het antwoord</summary>
+            <p>Het bestand staat in de map <code>css</code>, maar het pad noemt die map niet. Het moet zijn <code>href="css/styles.css"</code>.</p>
+        </details>
+        <details>
+            <summary>Tip: zo vind je zulke fouten</summary>
+            <p>Open in je browser de ontwikkelaarstools (toets F12) en kijk op het tabblad Network of Console. Een bestand dat niet gevonden wordt, staat daar rood.</p>
+        </details>
+
+        <div class="les-nav">
+            <a href="les2-html.html">&larr; Les 2</a>
+            <a href="les4-plaatjes.html">Les 4 &rarr;</a>
+        </div>
+    </main>
+    <footer>&copy; Je Juf zonder AI</footer>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les 5: Responsive design - Je Juf zonder AI</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../lessen.html" class="active">Lessen</a></li>
+            <li><a href="../over-mij.html">Over mij</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h1>Les 5: Responsive design</h1>
+        <p><span class="bloom begrijpen">Begrijpen</span><span class="bloom toepassen">Toepassen</span><span class="bloom analyseren">Analyseren</span></p>
+
+        <div class="doel">
+            <p><strong>Na deze les kun je:</strong></p>
+            <ul>
+                <li>uitleggen waarom een site op een telefoon anders moet reageren dan op een laptop;</li>
+                <li>een media query schrijven die de opmaak aanpast bij een smal scherm;</li>
+                <li>testen hoe je pagina eruitziet op verschillende schermbreedtes en problemen opsporen.</li>
+            </ul>
+        </div>
+
+        <h2>Activeer je voorkennis</h2>
+        <p>Pak je telefoon en open een site die je vaak gebruikt. Open dezelfde site op een laptop. Wat is er anders? Noem er twee dingen van.</p>
+
+        <h2>Wat is responsive?</h2>
+        <p>Een responsive site past zich aan het scherm aan. Dat doe je niet met losse sites voor telefoon en laptop, maar met <strong>één</strong> HTML-bestand en slimme CSS.</p>
+
+        <h2>Ingrediënt 1: de viewport-regel</h2>
+        <p>Deze regel staat in de <code>head</code> van elke pagina op deze site. Zonder deze regel doet een telefoon alsof het scherm 980 pixels breed is en wordt alles piepklein.</p>
+<pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+
+        <h2>Ingrediënt 2: flexibele maten</h2>
+        <p>Vaste breedtes in pixels breken op een klein scherm. Gebruik liever maten die meebewegen.</p>
+        <table>
+            <tr><th>Slecht</th><th>Beter</th><th>Waarom</th></tr>
+            <tr><td><code>width: 900px;</code></td><td><code>max-width: 900px;</code></td><td>Mag kleiner worden, maar niet breder dan 900px.</td></tr>
+            <tr><td><code>width: 400px;</code> op een plaatje</td><td><code>max-width: 100%;</code></td><td>Past zich aan de ruimte aan.</td></tr>
+            <tr><td><code>font-size: 14px;</code></td><td><code>font-size: 1rem;</code></td><td>Respecteert de instelling van de gebruiker.</td></tr>
+        </table>
+
+        <h2>Ingrediënt 3: media queries</h2>
+        <p>Met een media query zeg je: "alleen als het scherm zo smal is, pas dan deze regels toe".</p>
+<pre><code>/* Standaard: menu naast elkaar */
+nav ul {
+    display: flex;
+    gap: 2rem;
+}
+
+/* Op schermen tot 600px breed: menu onder elkaar */
+@media (max-width: 600px) {
+    nav ul {
+        flex-direction: column;
+    }
+}</code></pre>
+
+        <div class="tip">
+            <p><strong>Kijk mee in deze site:</strong> open <code>css/styles.css</code> en zoek onderaan op <code>@media</code>. Maak het browservenster smaller en kijk wat er met het menu gebeurt.</p>
+        </div>
+
+        <h2>Ingrediënt 4: een raster dat zichzelf indeelt</h2>
+        <p>Dit is het raster van de kaarten op de lessenpagina. Het rekent zelf uit hoeveel kolommen er passen:</p>
+<pre><code>.kaarten {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+}</code></pre>
+        <p>Lees het zo: "maak zoveel kolommen als er passen, elke kolom minimaal 260px en gelijk verdeeld".</p>
+
+        <h2>Zo test je het</h2>
+        <ol>
+            <li>Open je pagina in de browser en druk op <strong>F12</strong>.</li>
+            <li>Klik op het icoon voor apparaatweergave (of druk op <strong>Ctrl+Shift+M</strong>).</li>
+            <li>Kies een telefoon of sleep de breedte kleiner.</li>
+        </ol>
+
+        <h2>Opdracht 5</h2>
+        <div class="opdracht">
+            <ol>
+                <li>Neem je eigen website uit de eindopdracht van de eerste serie.</li>
+                <li>Test hem op een breedte van 360px. Schrijf op wat er misgaat (horizontaal scrollen? tekst te klein? menu te breed?).</li>
+                <li>Los minstens twee problemen op met flexibele maten of een media query.</li>
+                <li>Laat het menu onder elkaar staan op een telefoon.</li>
+            </ol>
+        </div>
+        <details>
+            <summary>Hint: je pagina scrolt zijwaarts</summary>
+            <p>Zoek het element dat te breed is. Vaak is het een plaatje of een element met een vaste <code>width</code> in pixels. Kijk in de ontwikkelaarstools met welk element je over de muis gaat.</p>
+        </details>
+
+        <h2>Analyseer</h2>
+        <p>Een leerling schrijft dit, maar op een telefoon verandert er niets. Wat zijn mogelijke oorzaken?</p>
+<pre><code>@media (max-width: 600px) {
+    nav ul { flex-direction: column; }
+}</code></pre>
+        <details>
+            <summary>Bekijk de mogelijke oorzaken</summary>
+            <ul>
+                <li>De viewport-regel ontbreekt in de <code>head</code>.</li>
+                <li>De media query staat boven de gewone <code>nav ul</code>-regel, die daardoor wint. Zet media queries onderaan.</li>
+                <li>Een typfout, zoals een ontbrekende accolade.</li>
+            </ul>
+        </details>
+
+        <div class="les-nav">
+            <a href="eindopdracht.html">&larr; Eindopdracht serie 1</a>
+            <a href="les6-formulieren.html">Les 6 &rarr;</a>
+        </div>
+    </main>
+    <footer>&copy; Je Juf zonder AI</footer>
+</body>
+</html>
